@@ -67,12 +67,11 @@
         .logo-icon {
             width: 40px;
             height: 40px;
-            background: var(--primary-color);
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 900;
+            filter: brightness(1.2);
         }
 
         nav {
@@ -429,7 +428,6 @@
             aspect-ratio: 3/2;
             background: var(--light-bg);
             cursor: pointer;
-            group: hover;
         }
 
         .gallery-item img {
@@ -474,6 +472,117 @@
 
         .contact-section .section-header .subtitle {
             color: rgba(255, 255, 255, 0.8);
+        }
+
+        .about-section {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .about-intro {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 50px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 8px rgba(26, 58, 82, 0.05);
+        }
+
+        .about-intro h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-intro p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .services-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .service-item {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(26, 58, 82, 0.08);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), #FF8657);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(26, 58, 82, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .service-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .service-item h4 {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .service-item p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .about-highlight {
+            background: linear-gradient(135deg, var(--primary-color), #FF8657);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.2);
+        }
+
+        .about-highlight h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .about-highlight p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin: 0;
         }
 
         .contact-cards {
@@ -611,6 +720,19 @@
                 display: none;
             }
 
+            nav.active {
+                display: flex;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, var(--dark-color) 0%, #0a2440 100%);
+                flex-direction: column;
+                padding: 20px;
+                gap: 1rem;
+                box-shadow: 0 4px 12px rgba(26, 58, 82, 0.2);
+            }
+
             .mobile-menu-toggle {
                 display: block;
             }
@@ -702,8 +824,8 @@
     <body>
         <header>
             <div class="header-container">
-                <a href="#" class="logo">
-                    <div class="logo-icon">W</div>
+                <a href="#o-firmie" class="logo">
+                    <img src="Logo_WM.png" alt="Wieże Mobilne" class="logo-icon">
                     Wieże Mobilne
                 </a>
                 <nav>
@@ -727,27 +849,55 @@
 
         <main>
             <!-- O Firmie Section -->
-            <section id="o-firmie">
+            <section id="o-firmie" class="about-section">
                 <div class="section-header">
                     <h2>O Firmie</h2>
+                    <p class="subtitle">Ponad 12 lat doświadczenia w branży ochrony technicznej</p>
                 </div>
-                <article class="about-grid">
-                    <div class="about-content">
-                        <h3>Kim jesteśmy</h3>
-                        <p>Działając wiele lat na rynku ochrony technicznej, nasze doświadczenie pozwala nam oferować kompleksowe rozwiązania dostosowane do indywidualnych potrzeb Klientów.</p>
-                        <p>Oferujemy usługi wynajmu:</p>
-                        <p><strong>Wież mobilnych</strong> - nowoczesne systemy monitoringu z zaawansowaną technologią kamer</p>
-                        <p><strong>Masztów wysuwnych</strong> - rozwiązania do zainstalowania oświetlenia i kamer na wysokości do 10 metrów</p>
-                        <p><strong>Systemów alarmowych</strong> - zaawansowane systemy zabezpieczające</p>
-                        <p><strong>Systemów fotowoltaiki</strong> - przyjazne dla środowiska rozwiązania energetyczne</p>
-                        <p><strong>Oświetlenia zewnętrznego</strong> - nowoczesne systemy LED</p>
-                        <p><strong>Kamer i systemów monitoringu</strong> - zaawansowana technologia nadzoru</p>
-                    </div>
-                    <div class="feature-highlight">
-                        <h4>⚡ 12 Lat Doświadczenia</h4>
-                        <p>Zaufaj profesjonalistom z bogatą historią na rynku ochrony technicznej</p>
-                    </div>
-                </article>
+
+                <div class="about-intro">
+                    <h3>Kim jesteśmy</h3>
+                    <p>Działając wiele lat na rynku ochrony technicznej, nasze doświadczenie pozwala nam oferować kompleksowe rozwiązania dostosowane do indywidualnych potrzeb Klientów. Specjalizujemy się w nowoczesnych systemach monitoringu, zabezpieczenia i oświetlenia.</p>
+                    <p>Naszym priorytetem jest profesjonalizm, terminowość i najwyższa jakość świadczonych usług. Pracujemy z największymi inwestorami, generalnymi wykonawcami i małymi przedsiębiorstwami.</p>
+                </div>
+
+                <div class="services-showcase">
+                    <article class="service-item">
+                        <div class="service-item-icon">📡</div>
+                        <h4>Wieże Mobilne</h4>
+                        <p>Nowoczesne systemy monitoringu z zaawansowaną technologią kamer. Idealne do nadzoru budów, magazynów i imprez masowych.</p>
+                    </article>
+                    <article class="service-item">
+                        <div class="service-item-icon">📶</div>
+                        <h4>Maszty Wysuwne</h4>
+                        <p>Rozwiązania do zainstalowania oświetlenia i kamer na wysokości do 10 metrów. Mobilne i łatwe w transporcie.</p>
+                    </article>
+                    <article class="service-item">
+                        <div class="service-item-icon">🔐</div>
+                        <h4>Systemy Alarmowe</h4>
+                        <p>Zaawansowane systemy zabezpieczające z szybką detekcją zagrożenia. Monitoring 24/7 dla twojego spokoju.</p>
+                    </article>
+                    <article class="service-item">
+                        <div class="service-item-icon">☀️</div>
+                        <h4>Fotowoltaika</h4>
+                        <p>Przyjazne dla środowiska rozwiązania energetyczne. Zasilanie niezależne od sieci elektrycznej.</p>
+                    </article>
+                    <article class="service-item">
+                        <div class="service-item-icon">💡</div>
+                        <h4>Oświetlenie LED</h4>
+                        <p>Nowoczesne systemy oświetlenia zewnętrznego z możliwością regulacji jasności. Oszczędne energetycznie.</p>
+                    </article>
+                    <article class="service-item">
+                        <div class="service-item-icon">📹</div>
+                        <h4>Kamery i Monitoring</h4>
+                        <p>Zaawansowana technologia nadzoru z nagrywaniem HD. Zapis na chmurze i lokalnie.</p>
+                    </article>
+                </div>
+
+                <div class="about-highlight">
+                    <h3>⚡ 12 Lat Doświadczenia</h3>
+                    <p>Zaufaj profesjonalistom z bogatą historią na rynku ochrony technicznej</p>
+                </div>
             </section>
 
             <!-- Oferta Section -->
